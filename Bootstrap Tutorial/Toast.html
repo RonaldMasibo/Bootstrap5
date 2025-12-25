@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <title>Toast</title>
+</head>
+<body>
+    <div class="container p-5">
+        <p class="h3">Basic Toast</p>
+        <div class="toast show">
+            <div class="toast-header">
+                <strong class="me-auto">Toast Header</strong>
+                <button type="button" class="btn btn-outline-danger" data-bs-dismiss="toast">Close</button>
+            </div>
+            <div class="toast-body">
+                Some text inside the toast body
+            </div>
+        </div>
+        <br><br><br>
+        <p class="h3">Opening a Toast</p>
+        <p>To open / show all the "toasts" in the document, you must initialize it with JavaScript i.e "script" element tag</p>
+        <button type="button" class="btn btn-outline-success" id="toastbtn">Show Toasts</button>
+    </div>
+</body>
+<script>
+    document.getElementById("toastbtn").onclick = function(){
+        var toastElList = [].slice.call(document.querySelectorAll('.toast'))
+        var toastList = toastElList.map(function(toastEl){
+            return new bootstrap.Toast(toastEl)
+        })
+        toastList.forEach(toast => toast.show())
+    }
+</script>
+</html>
